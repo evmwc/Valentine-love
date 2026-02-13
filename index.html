@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zara ❤️ My Valentine</title>
+<style>
+body{
+margin:0;
+padding:0;
+text-align:center;
+font-family:Arial;
+background:black;
+color:white;
+overflow:hidden;
+}
+
+/* Falling Roses */
+.rose{
+position:fixed;
+top:-50px;
+font-size:25px;
+animation:fall linear infinite;
+}
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+/* Card */
+.card{
+width:300px;
+height:200px;
+margin:40px auto;
+perspective:1000px;
+}
+.inner{
+width:100%;
+height:100%;
+position:relative;
+transform-style:preserve-3d;
+transition:transform 1s;
+}
+.card:hover .inner{
+transform:rotateY(180deg);
+}
+.front, .back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:20px;
+}
+.front{
+background:#ff4d6d;
+}
+.back{
+background:#ff99ac;
+transform:rotateY(180deg);
+color:black;
+padding:10px;
+}
+
+/* Buttons */
+button{
+padding:10px 20px;
+font-size:18px;
+border:none;
+border-radius:20px;
+margin:10px;
+cursor:pointer;
+}
+#no{
+position:absolute;
+}
+
+/* Game */
+#gameArea{
+width:100%;
+height:200px;
+border:2px solid pink;
+position:relative;
+overflow:hidden;
+margin-top:20px;
+}
+.heart{
+position:absolute;
+font-size:25px;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>Zara 💖 Will You Be My Valentine?</h1>
+
+<p>
+Zara ❤️ from the moment you walked into my life, everything changed.  
+You are my peace in chaos, my happiness in sadness, and my strength when I feel weak.  
+I don’t just want you for a day — I want you forever.  
+No matter what happens, my heart will always choose you. 💘  
+You are not just my love… you are my home.
+</p>
+
+<div class="card">
+<div class="inner">
+<div class="front">Click to Open Your Surprise 💌</div>
+<div class="back">Zara ❤️ You are my favorite notification, my safe place, and my forever Valentine 💕</div>
+</div>
+</div>
+
+<button onclick="yes()">Yes 💕</button>
+<button id="no" onmouseover="move()">No 🙈</button>
+
+<h2>Zara's Love Game 💘</h2>
+<p>Score: <span id="score">0</span></p>
+<div id="gameArea"></div>
+
+<script>
+
+/* Falling Roses */
+function createRose(){
+let rose=document.createElement("div");
+rose.classList.add("rose");
+rose.innerHTML="🌹";
+rose.style.left=Math.random()*100+"vw";
+rose.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(rose);
+setTimeout(()=>{rose.remove();},8000);
+}
+setInterval(createRose,300);
+
+/* Yes Button */
+function yes(){
+alert("Zara ❤️ I love you forever and always 😘");
+}
+
+/* No Button Run */
+function move(){
+let btn=document.getElementById("no");
+btn.style.top=Math.random()*window.innerHeight+"px";
+btn.style.left=Math.random()*window.innerWidth+"px";
+}
+
+/* Game */
+let score=0;
+function createHeart(){
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+heart.style.left=Math.random()*90+"%";
+heart.style.top=Math.random()*150+"px";
+heart.onclick=function(){
+score++;
+document.getElementById("score").innerText=score;
+heart.remove();
+if(score==10){
+alert("Zara 💘 You caught all my love! Now you must be mine forever 😌");
+}
+}
+document.getElementById("gameArea").appendChild(heart);
+setTimeout(()=>{heart.remove();},2000);
+}
+setInterval(createHeart,1000);
+
+</script>
+
+</body>
+</html>
